@@ -1,6 +1,27 @@
 # CLSave: estado e próximos passos
 
-Atualizado em 09/12/2026. Retomar por aqui.
+Atualizado em 09/12/2026 (fim do dia). Retomar por aqui.
+
+## Publicação (09/12/2026): feita
+
+- Repositório público: https://github.com/LukystarWar/clsave (licença MIT, titular Castro Labs). Histórico de um
+  só commit, reescrito com force push para tirar o primeiro nome dos docs; commits com e-mail noreply do GitHub.
+- Release v0.5.0 com `CLSave_0.5.0_x64-setup.exe` (NSIS, 2,8 MB) e `CLSave_0.5.0_portatil.exe`, sem assinatura
+  digital (o SmartScreen avisa; o README explica). Os dois foram enviados ao Telegram do Castro.
+- Pacotes Cargo e npm renomeados de `ytdl-spike` para `clsave`; `gitleaks` sem vazamentos.
+- Ficha do CLSave no catálogo do castrolabs-manual atualizada (Pronto para uso); falta commit lá.
+- Testes `@real` rodados em 09/12/2026: 01, 02 e 16 passaram (3 chamadas ao YouTube, sem login).
+
+### Falta fazer
+
+1. Conferir à mão: arrastar arquivo do Windows para a janela, "Escolher arquivo" e fechar o app no meio de um download.
+2. Aceite visual do Castro: botão ✂ sempre visível e cabeçalho recolhido (prints em `docs/prints`).
+3. Testes `@real` restantes: 20 (trecho), capítulos (escolher vídeo curto com capítulos) e o `-U` real do yt-dlp.
+   Regra: máximo 6 chamadas por dia, 10 min entre elas.
+4. Assinatura digital do instalador (certificado pago) para tirar o aviso do SmartScreen.
+5. Decisões abertas: link copiado ligado por padrão; Música e WhatsApp não guardam o original; campo "Últimos"
+   em toda playlist; link "Ver playlist".
+6. Mudanças locais sem commit: este arquivo. O catálogo do manual também espera commit.
 
 ## Release 0.5.0 (09/12/2026): feita, sem commit
 
@@ -50,9 +71,8 @@ autorização do Castro; `-U` real conferido à mão; botão ✂ Ferramentas ent
 
 ## Onde estamos
 
-Protótipo Tauri funcionando em `c:\xampp\htdocs\clsave` (movido de
-`code\ytdl-spike`). Nada foi enviado ao GitHub, não há commit e não há
-instalador. O nome escolhido é **CLSave** e o visual está aprovado pelo
+App Tauri em `c:\xampp\htdocs\clsave` (0.5.0, publicado no GitHub; a pasta
+antiga `code\ytdl-spike` foi apagada). O nome escolhido é **CLSave** e o visual está aprovado pelo
 Castro (tela escura, C com seta, rodapé "Castro Labs · Código aberto · yt-dlp").
 
 ### Decisões fechadas
@@ -66,8 +86,7 @@ Castro (tela escura, C com seta, rodapé "Castro Labs · Código aberto · yt-dl
 - **Visual:** vermelho sobre grafite (escuro é o padrão) ou branco. Ícone C
   branco com seta vermelha. Sem logo da Castro Labs, sem Lobster, sem cubo.
 - **Idiomas:** PT, EN e ES, com menu no canto superior.
-- **Código aberto, repo público**, mas ainda não criado. Licença ainda não
-  escolhida (recomendação: MIT, titular "Castro Labs").
+- **Código aberto, repo público** `LukystarWar/clsave`, licença MIT, titular "Castro Labs".
 - **Fora do escopo:** funções que usam projetos pessoais do Castro (Telegram,
   transcreveaula) e QR code por Wi-Fi. Só o que é yt-dlp e ffmpeg.
 
