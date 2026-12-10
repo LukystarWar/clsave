@@ -21,7 +21,7 @@ Atualizado em 09/12/2026 (fim do dia). Retomar por aqui.
 4. Assinatura digital do instalador (certificado pago) para tirar o aviso do SmartScreen.
 5. Decisões abertas: link copiado ligado por padrão; Música e WhatsApp não guardam o original; campo "Últimos"
    em toda playlist; link "Ver playlist".
-6. Mudanças locais sem commit: este arquivo. O catálogo do manual também espera commit.
+6. Tudo do CLSave está commitado e enviado (`main` em sincronia). Só o catálogo do castrolabs-manual espera commit (o Castro vai subir o manual). Há uma cópia do portátil no Desktop.
 
 ## Release 0.5.0 (09/12/2026): feita, sem commit
 
