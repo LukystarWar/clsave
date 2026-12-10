@@ -1,0 +1,10 @@
+{
+  "name": "clsave-testes-ui",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node run-all.mjs",
+    "deps": "node baixar-deps.mjs",
+    "servidor": "node servidor.mjs"
+  }
+}

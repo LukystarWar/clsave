@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>CLSave</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <script>document.documentElement.dataset.tema=localStorage.getItem("tema")||"escuro";</script>
+  <script type="module" src="main.js" defer></script>
+</head>
+<body>
+  <div id="topo-controles">
+    <select id="idioma" aria-label="Idioma / Language / Idioma">
+      <option value="pt">PT</option>
+      <option value="en">EN</option>
+      <option value="es">ES</option>
+    </select>
+    <button id="tema" type="button" data-i18n-title="tema" aria-label="Tema">☾</button>
+  </div>
+  <main>
+    <div id="vista-inicio">
+    <header>
+      <svg class="logo" viewBox="0 0 100 100" aria-hidden="true">
+        <rect width="100" height="100" rx="23" fill="#141720" />
+        <path d="M66.3 67.4A26 26 0 1 1 66.3 32.6" fill="none" stroke="#fff" stroke-width="13.7" stroke-linecap="round" />
+        <path d="M53.5 36v20.5M45.9 55.9l7.6 7.6 7.7-7.6" fill="none" stroke="#e11d2e" stroke-width="8.2" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <h1><b>CL</b>Save</h1>
+      <p class="tag" data-i18n="tagline"></p>
+    </header>
+
+    <form id="form">
+      <input id="url" type="text" data-i18n-ph="placeholder" autocomplete="off" required />
+      <button id="buscar" type="submit" data-i18n="buscar"></button>
+    </form>
+
+    <nav id="nav" aria-label="CLSave">
+      <button id="nav-ferramentas" type="button" class="fantasma"><span class="nav-ico">✂</span> <span data-i18n="ferramentas"></span></button>
+      <button id="nav-fila" type="button" class="fantasma" hidden><span class="nav-ico">⇩</span> <span data-i18n="fila"></span><b id="nav-n"></b></button>
+    </nav>
+
+    <p id="sugestao" hidden><span id="sugestao-txt"></span> <button id="sugestao-colar" type="button" class="link" data-i18n="colar"></button></p>
+
+    <section id="ficha" hidden>
+      <div class="topo">
+        <img id="thumb" alt="" />
+        <div class="info">
+          <h2 id="titulo"></h2>
+          <p id="canal"></p>
+          <ul id="lista-links" hidden></ul>
+        </div>
+      </div>
+
+      <div id="opcoes">
+        <div id="bloco-playlist" hidden>
+          <div class="pl-barra">
+            <button id="pl-todos" type="button" class="link" data-i18n="todos"></button>
+            <button id="pl-nenhum" type="button" class="link" data-i18n="nenhum_item"></button>
+          </div>
+          <div id="lista-itens"></div>
+          <div class="pl-opcoes">
+            <label class="pl-ultimos"><span data-i18n="ultimos"></span>
+              <input id="pl-ultimos" class="tempo" type="text" inputmode="numeric" autocomplete="off" />
+            </label>
+            <label class="marca"><input id="so-novos" type="checkbox" /> <span data-i18n="so_novos"></span></label>
+          </div>
+        </div>
+        <div class="abas" role="tablist">
+          <button type="button" class="aba ativa" data-tipo="video" data-i18n="video"></button>
+          <button type="button" class="aba" data-tipo="audio" data-i18n="audio"></button>
+        </div>
+
+        <div id="grade-video" class="grade">
+          <label><span data-i18n="qualidade"></span>
+            <select id="altura"></select>
+          </label>
+          <label><span data-i18n="formato"></span>
+            <select id="container">
+              <option value="mp4">MP4</option>
+              <option value="mkv">MKV</option>
+              <option value="webm">WebM</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="grade-audio" class="grade" hidden>
+          <label><span data-i18n="formato"></span>
+            <select id="audio">
+              <option value="mp3">MP3</option>
+              <option value="m4a">M4A</option>
+              <option value="opus">Opus</option>
+              <option value="flac">FLAC</option>
+              <option value="wav">WAV</option>
+            </select>
+          </label>
+          <label id="rot-qualidade"><span data-i18n="qualidade"></span>
+            <select id="qualidade">
+              <option value="0" data-i18n="maxima"></option>
+              <option value="256K">256 kbps</option>
+              <option value="192K">192 kbps</option>
+              <option value="128K">128 kbps</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="grade">
+          <label><span data-i18n="salvar_em"></span>
+            <button type="button" id="pasta" class="campo" data-i18n-title="escolher_pasta"></button>
+          </label>
+          <label><span data-i18n="entrar_com"></span>
+            <select id="navegador">
+              <option value="nenhum" data-i18n="nenhum"></option>
+              <option value="edge">Edge</option>
+              <option value="chrome">Chrome</option>
+              <option value="firefox">Firefox</option>
+            </select>
+          </label>
+        </div>
+
+        <button id="mais" type="button" class="link" aria-expanded="false"></button>
+        <div id="mais-opcoes" hidden>
+          <div id="bloco-predef" class="linha-trecho">
+            <span class="rotulo" data-i18n="predefinicao"></span>
+            <select id="predef"></select>
+            <button id="predef-salvar" type="button" class="link" data-i18n="salvar_atual"></button>
+          </div>
+          <div id="bloco-predef-nome" class="linha-trecho" hidden>
+            <input id="predef-nome" class="tempo" type="text" maxlength="30" data-i18n-ph="nome_pre" autocomplete="off" />
+            <button id="predef-ok" type="button" class="secundario" data-i18n="ok"></button>
+          </div>
+          <div id="bloco-legendas" class="grade" hidden>
+            <label><span data-i18n="legendas"></span>
+              <select id="legendas"></select>
+            </label>
+            <label class="marca"><input id="embutir" type="checkbox" /> <span data-i18n="embutir"></span></label>
+          </div>
+          <div id="bloco-pos" class="linha-trecho">
+            <span class="rotulo" data-i18n="depois"></span>
+            <label class="marca"><input id="pos-volume" type="checkbox" /> <span data-i18n="igualar_volume"></span></label>
+            <select id="pos-mb"><option value="0" data-i18n="nao_comprimir"></option><option value="8" data-i18n="mb_8"></option><option value="16" data-i18n="mb_16"></option><option value="25" data-i18n="mb_25"></option><option value="50" data-i18n="mb_50"></option></select>
+          </div>
+          <div id="bloco-agendar" class="linha-trecho">
+            <span class="rotulo" data-i18n="agendar"></span>
+            <input id="agendar" class="tempo" type="time" data-i18n-title="agendar_dica" />
+            <button id="agendar-limpar" type="button" class="link" data-i18n="limpar_hora"></button>
+          </div>
+          <div id="bloco-trecho" class="linha-trecho">
+            <span class="rotulo" data-i18n="trecho"></span>
+            <input id="trecho-ini" class="tempo" type="text" inputmode="numeric" placeholder="00:00" autocomplete="off" />
+            <span class="ate" data-i18n="ate"></span>
+            <input id="trecho-fim" class="tempo" type="text" inputmode="numeric" placeholder="00:00" autocomplete="off" />
+          </div>
+          <div id="bloco-capitulos" hidden>
+            <label class="marca"><input id="por-capitulos" type="checkbox" /> <span data-i18n="por_capitulos"></span></label>
+            <label id="rot-album" class="marca" hidden><input id="album" type="checkbox" /> <span data-i18n="album"></span></label>
+            <div id="lista-capitulos" hidden></div>
+          </div>
+        </div>
+
+        <button id="baixar" type="button" data-i18n="baixar"></button>
+      </div>
+
+      <p id="status"></p>
+    </section>
+
+    <p id="aviso" hidden><span id="aviso-txt"></span> <button id="tentar" type="button" class="link" data-i18n="tentar_de_novo" hidden></button></p>
+    </div>
+
+    <section id="vista-ferramentas" hidden>
+      <div id="slot-nav-f"></div>
+      <div id="ferr-grade">
+        <button type="button" class="ferr" data-f="cortar" data-i18n="f_cortar"></button>
+        <button type="button" class="ferr" data-f="comprimir" data-i18n="f_comprimir"></button>
+        <button type="button" class="ferr" data-f="quadro" data-i18n="f_quadro"></button>
+        <button type="button" class="ferr" data-f="converter" data-i18n="f_converter"></button>
+        <button type="button" class="ferr" data-f="vertical" data-i18n="f_vertical"></button>
+        <button type="button" class="ferr" data-f="volume" data-i18n="f_volume"></button>
+        <button type="button" class="ferr" data-f="estudo" data-i18n="f_estudo"></button>
+        <button type="button" class="ferr" data-f="album" data-i18n="f_album"></button>
+      </div>
+      <div id="ferr-corpo" hidden>
+        <p class="rotulo" data-i18n="origem"></p>
+        <div class="ferr-origem">
+          <input id="ferr-origem" type="text" data-i18n-ph="origem_ph" autocomplete="off" />
+          <button id="ferr-escolher" type="button" class="secundario" data-i18n="escolher_arquivo"></button>
+        </div>
+        <p id="ferr-info" class="dica"></p>
+        <div id="ferr-campos">
+          <label id="f-comprimir"><span data-i18n="tamanho"></span>
+            <select id="ferr-mb"><option value="8" data-i18n="mb_8"></option><option value="16" data-i18n="mb_16" selected></option><option value="25" data-i18n="mb_25"></option><option value="50" data-i18n="mb_50"></option></select>
+          </label>
+          <label id="f-quadro"><span data-i18n="instante"></span>
+            <input id="ferr-quadro" class="tempo" type="text" inputmode="numeric" placeholder="00:00" autocomplete="off" />
+          </label>
+          <label id="f-converter"><span data-i18n="formato"></span>
+            <select id="ferr-formato"><option>mp3</option><option>m4a</option><option>opus</option><option>flac</option><option>wav</option><option>mp4</option><option>mkv</option><option>webm</option></select>
+          </label>
+          <div id="f-cortar" class="linha-trecho">
+            <span class="rotulo" data-i18n="trecho"></span>
+            <input id="ferr-ini" class="tempo" type="text" inputmode="numeric" placeholder="00:00" autocomplete="off" />
+            <span class="ate" data-i18n="ate"></span>
+            <input id="ferr-fim" class="tempo" type="text" inputmode="numeric" placeholder="00:00" autocomplete="off" />
+          </div>
+          <label id="f-estudo"><span data-i18n="idioma_leg"></span>
+            <input id="ferr-idioma" class="tempo" type="text" maxlength="8" autocomplete="off" />
+          </label>
+        </div>
+        <button id="ferr-add" type="button" data-i18n="adicionar_fila"></button>
+        <p id="ferr-status" class="dica"></p>
+      </div>
+    </section>
+
+    <section id="vista-fila" hidden>
+      <div id="slot-nav"></div>
+      <div class="abas" role="tablist">
+        <button type="button" class="aba ativa" id="aba-fila" data-i18n="fila"></button>
+        <button type="button" class="aba" id="aba-historico" data-i18n="historico"></button>
+      </div>
+      <div id="painel-fila">
+      <p id="fila-vazia" class="vazio" data-i18n="fila_vazia"></p>
+      <div id="lista-jobs"></div>
+      <div class="grade">
+        <label><span data-i18n="ao_mesmo_tempo"></span>
+          <select id="limite"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select>
+        </label>
+        <label><span data-i18n="velocidade"></span>
+          <select id="velocidade"><option value="" data-i18n="sem_limite"></option><option value="1M">1 MB/s</option><option value="2M">2 MB/s</option><option value="5M">5 MB/s</option></select>
+        </label>
+      </div>
+      <label class="marca marca-fila"><input id="sugerir-link" type="checkbox" /> <span data-i18n="sugerir_link"></span></label>
+      <button id="limpar" type="button" class="link" data-i18n="limpar"></button>
+      </div>
+      <div id="painel-historico" hidden>
+        <input id="hist-busca" type="text" data-i18n-ph="buscar_hist" autocomplete="off" />
+        <p id="hist-vazio" class="vazio" data-i18n="hist_vazio"></p>
+        <div id="lista-hist"></div>
+        <button id="hist-limpar" type="button" class="link" data-i18n="limpar_hist"></button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="sub">
+      <span>Castro Labs</span>
+      <i>·</i>
+      <span data-i18n="codigo_aberto"></span>
+      <i>·</i>
+      <span id="versao">yt-dlp</span>
+      <button id="atualizar" type="button" class="icone" data-i18n-title="atualizar_motor">↻</button>
+    </div>
+    <span id="msg-atualiza"></span>
+  </footer>
+</body>
+</html>

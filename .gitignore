@@ -1,0 +1,26 @@
+
+# Padrão Castro Labs (modelos/gitignore-base): configuração local e segredos
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+credenciais*.json
+*service-account*.json
+CLAUDE.local.md
+local/
+
+# Dependências e build (regeneráveis)
+node_modules/
+src-tauri/target/
+src-tauri/gen/
+
+# Programas baixados (yt-dlp, ffmpeg): não vão para o repositório
+bin/
+
+# Arquivos de trabalho dos ícones
+icones/*.png
+!icones/gerar.py
+icone-fonte.png
